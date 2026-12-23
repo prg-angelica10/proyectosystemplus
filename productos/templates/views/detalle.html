@@ -1,0 +1,10 @@
+{% extends 'index.html' %} #Lo que estamos haciendo es extendiendo un archivo para usarlo acá, es decir estamos haciendo referencia a ese archivo.
+
+{% block content %}
+    <h1>Detalle del producto</h1>
+    <p>Codigo: {{ producto.codigo }}</p>
+    <p>Nombre: {{ producto.nombre }}</p>
+    <p>Descripción: {{ producto.descripcion }}</p>
+    <a href="{% url 'productos:lista' %}">Volver</a>
+
+{% endblock %}

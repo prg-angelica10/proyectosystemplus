@@ -1,0 +1,37 @@
+{% extends 'index.html' %} #Lo que estamos haciendo es extendiendo un archivo para usarlo acá, es decir estamos haciendo referencia a ese archivo.
+
+{% block content %}
+
+    <h1> Lista de Categorias</h1>
+    <a href="{% url 'productos:categorias'%}"> Lista de Categorias </a>
+    <a href="{% url 'productos:crearcategoria'%}"> Agregar Productos </a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+                <tr>
+                    <td>{{producto.codigo}}</td>
+                    <td>{{producto.nombre}}</td>
+                    <td>{{producto.categoria}}</td>
+                    <td>
+                        <a href="{% url 'productos:detalle' codigoentrada=producto.codigo %}"> VER </a>
+                        <a href="{% url 'productos:editar' codigoentrada=producto.codigo %}"> EDITAR </a>
+                        
+                    </td>
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    
+{% endblock %}
+
